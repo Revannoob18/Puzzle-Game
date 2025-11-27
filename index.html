@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PuzzleMania - Interactive Puzzle Game</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800&family=Orbitron:wght@400;700;900&display=swap" rel="stylesheet">
+</head>
+<body>
+    <!-- Particles Background -->
+    <div id="particles-bg"></div>
+    
+    <!-- Audio Elements -->
+    <audio id="bgMusic" loop></audio>
+    <audio id="clickSound"></audio>
+    <audio id="successSound"></audio>
+    <audio id="moveSound"></audio>
+    
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Header -->
+        <header class="header">
+            <div class="logo">
+                <span class="logo-icon">🧩</span>
+                <span class="logo-text">PuzzleMania</span>
+            </div>
+            <div class="header-controls">
+                <button class="control-btn theme-btn" id="themeBtn" title="Change Theme">
+                    <span class="icon">🎨</span>
+                </button>
+                <button class="control-btn sound-btn" id="soundBtn" title="Toggle Sound">
+                    <span class="icon">🔊</span>
+                </button>
+                <button class="control-btn music-btn" id="musicBtn" title="Toggle Music">
+                    <span class="icon">🎵</span>
+                </button>
+            </div>
+        </header>
+
+        <!-- Home Screen -->
+        <div class="screen active" id="homeScreen">
+            <div class="hero-section">
+                <h1 class="main-title animate-in">
+                    <span class="gradient-text">Welcome to</span>
+                    <span class="highlight-text">PuzzleMania</span>
+                </h1>
+                <p class="subtitle animate-in-delay">Challenge your mind with exciting puzzle games!</p>
+                
+                <div class="game-modes">
+                    <div class="mode-card" data-mode="sliding">
+                        <div class="mode-icon">🔢</div>
+                        <h3>Sliding Puzzle</h3>
+                        <p>Classic number sliding game</p>
+                    </div>
+                    <div class="mode-card" data-mode="jigsaw">
+                        <div class="mode-icon">🧩</div>
+                        <h3>Jigsaw Puzzle</h3>
+                        <p>Piece together beautiful images</p>
+                    </div>
+                    <div class="mode-card" data-mode="memory">
+                        <div class="mode-icon">🎴</div>
+                        <h3>Memory Match</h3>
+                        <p>Find matching pairs</p>
+                    </div>
+                    <div class="mode-card" data-mode="logic">
+                        <div class="mode-icon">🧠</div>
+                        <h3>Logic Puzzle</h3>
+                        <p>Solve challenging patterns</p>
+                    </div>
+                </div>
+
+                <div class="home-actions">
+                    <button class="main-btn" id="tutorialBtn">
+                        <span class="btn-icon">📖</span>
+                        Tutorial
+                    </button>
+                    <button class="main-btn primary" id="leaderboardBtn">
+                        <span class="btn-icon">🏆</span>
+                        Leaderboard
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Game Screen -->
+        <div class="screen" id="gameScreen">
+            <div class="game-header">
+                <button class="back-btn" id="backBtn">← Back</button>
+                <div class="game-info">
+                    <div class="info-item">
+                        <span class="label">Level:</span>
+                        <span class="value" id="levelDisplay">1</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Score:</span>
+                        <span class="value" id="scoreDisplay">0</span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">Moves:</span>
+                        <span class="value" id="movesDisplay">0</span>
+                    </div>
+                    <div class="info-item timer-item">
+                        <span class="label">Time:</span>
+                        <span class="value" id="timerDisplay">00:00</span>
+                    </div>
+                </div>
+            </div>
+
+            <div class="level-selector" id="levelSelector">
+                <h3>Select Difficulty</h3>
+                <div class="level-options">
+                    <button class="level-btn" data-level="easy">Easy</button>
+                    <button class="level-btn" data-level="medium">Medium</button>
+                    <button class="level-btn" data-level="hard">Hard</button>
+                    <button class="level-btn" data-level="expert">Expert</button>
+                </div>
+            </div>
+
+            <div class="game-container" id="gameContainer">
+                <!-- Game will be rendered here -->
+            </div>
+
+            <div class="game-actions">
+                <button class="action-btn" id="hintBtn">💡 Hint</button>
+                <button class="action-btn" id="resetBtn">🔄 Reset</button>
+                <button class="action-btn" id="uploadBtn">📷 Upload Image</button>
+            </div>
+            <input type="file" id="imageUpload" accept="image/*" style="display: none;">
+        </div>
+
+        <!-- Leaderboard Screen -->
+        <div class="screen" id="leaderboardScreen">
+            <button class="back-btn" id="leaderboardBackBtn">← Back</button>
+            <div class="leaderboard-container">
+                <h2 class="screen-title">🏆 Leaderboard</h2>
+                <div class="leaderboard-tabs">
+                    <button class="tab-btn active" data-tab="sliding">Sliding</button>
+                    <button class="tab-btn" data-tab="jigsaw">Jigsaw</button>
+                    <button class="tab-btn" data-tab="memory">Memory</button>
+                    <button class="tab-btn" data-tab="logic">Logic</button>
+                </div>
+                <div class="leaderboard-list" id="leaderboardList">
+                    <!-- Leaderboard items will be rendered here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Tutorial Screen -->
+        <div class="screen" id="tutorialScreen">
+            <button class="back-btn" id="tutorialBackBtn">← Back</button>
+            <div class="tutorial-container">
+                <h2 class="screen-title">📖 How to Play</h2>
+                <div class="tutorial-content">
+                    <div class="tutorial-card">
+                        <div class="tutorial-icon">🔢</div>
+                        <h3>Sliding Puzzle</h3>
+                        <p>Click tiles adjacent to the empty space to slide them. Arrange numbers in order from 1 to finish the puzzle!</p>
+                    </div>
+                    <div class="tutorial-card">
+                        <div class="tutorial-icon">🧩</div>
+                        <h3>Jigsaw Puzzle</h3>
+                        <p>Drag and drop pieces to their correct positions. Complete the image to win. You can upload your own images!</p>
+                    </div>
+                    <div class="tutorial-card">
+                        <div class="tutorial-icon">🎴</div>
+                        <h3>Memory Match</h3>
+                        <p>Click cards to reveal them. Find all matching pairs with minimum moves to get high scores!</p>
+                    </div>
+                    <div class="tutorial-card">
+                        <div class="tutorial-icon">🧠</div>
+                        <h3>Logic Puzzle</h3>
+                        <p>Solve pattern-based challenges. Use logic and deduction to complete each level!</p>
+                    </div>
+                </div>
+                <div class="tutorial-tips">
+                    <h3>💡 Pro Tips</h3>
+                    <ul>
+                        <li>Complete puzzles faster for bonus points!</li>
+                        <li>Use fewer moves to increase your score</li>
+                        <li>Unlock harder levels by completing easier ones</li>
+                        <li>Your progress is saved automatically</li>
+                        <li>Compete on the leaderboard!</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- Victory Modal -->
+        <div class="modal" id="victoryModal">
+            <div class="modal-content victory-content">
+                <div class="confetti"></div>
+                <h2 class="victory-title">🎉 Congratulations!</h2>
+                <div class="victory-stats">
+                    <div class="stat">
+                        <span class="stat-label">Score</span>
+                        <span class="stat-value" id="finalScore">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Moves</span>
+                        <span class="stat-value" id="finalMoves">0</span>
+                    </div>
+                    <div class="stat">
+                        <span class="stat-label">Time</span>
+                        <span class="stat-value" id="finalTime">00:00</span>
+                    </div>
+                </div>
+                <div class="modal-actions">
+                    <button class="modal-btn" id="nextLevelBtn">Next Level</button>
+                    <button class="modal-btn secondary" id="replayBtn">Play Again</button>
+                    <button class="modal-btn secondary" id="homeBtn">Home</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Theme Selector Modal -->
+        <div class="modal" id="themeModal">
+            <div class="modal-content theme-content">
+                <h3>Choose Theme</h3>
+                <div class="theme-options">
+                    <button class="theme-option" data-theme="default">
+                        <span class="theme-preview default-preview"></span>
+                        <span>Default</span>
+                    </button>
+                    <button class="theme-option" data-theme="dark">
+                        <span class="theme-preview dark-preview"></span>
+                        <span>Dark</span>
+                    </button>
+                    <button class="theme-option" data-theme="light">
+                        <span class="theme-preview light-preview"></span>
+                        <span>Light</span>
+                    </button>
+                    <button class="theme-option" data-theme="vibrant">
+                        <span class="theme-preview vibrant-preview"></span>
+                        <span>Vibrant</span>
+                    </button>
+                    <button class="theme-option" data-theme="minimal">
+                        <span class="theme-preview minimal-preview"></span>
+                        <span>Minimal</span>
+                    </button>
+                </div>
+                <button class="modal-btn secondary" id="closeThemeModal">Close</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
